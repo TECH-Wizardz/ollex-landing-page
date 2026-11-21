@@ -1,6 +1,6 @@
 # Landing page design notes
 
-Moved here from section 2.12 of the Ollect monorepo's `packages/ui/design-system.md`. The `rl-*` and `lp-*` tokens it mentions are defined in `app/tokens.css`; the theme layer is `app/landing-theme.css`.
+Moved here from section 2.12 of the Ollex monorepo's `packages/ui/design-system.md`. The `rl-*` and `lp-*` tokens it mentions are defined in `app/tokens.css`; the theme layer is `app/landing-theme.css`.
 
 The landing page follows `Landing Page v2.dc.html` in the *Landing Page build progress* Claude
 Design project (`6a3c89cd-42c9-4bb5-842b-f9fc67398f38`). The canvas is the source of truth for
