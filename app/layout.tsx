@@ -39,6 +39,13 @@ export const metadata: Metadata = {
 // NEXT_PUBLIC_ prefix. Unset means no analytics, which keeps local dev quiet.
 const GOOGLE_ANALYTICS_ID = process.env.GOOGLE_ANALYTICS_ID;
 
+// Says in the browser console whether this build has Google Analytics, so a
+// deployed site can be checked from DevTools without reading the page source.
+// The id is public anyway: it is in the page whenever analytics is on.
+const ANALYTICS_STATUS_SCRIPT = GOOGLE_ANALYTICS_ID
+  ? `console.info(${JSON.stringify(`[${PRODUCT_NAME}] Google Analytics is on: ${GOOGLE_ANALYTICS_ID}`)});`
+  : `console.warn(${JSON.stringify(`[${PRODUCT_NAME}] Google Analytics is off: GOOGLE_ANALYTICS_ID was not set when this site was built.`)});`;
+
 // No auth provider here: sign-in and sign-up live entirely in the provider app.
 // suppressHydrationWarning: the theme script sets `data-theme` on <html>
 // before React hydrates. It is a plain inline <script> rather than next/script
@@ -55,6 +62,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <head>
       <meta name="google-site-verification" content="uvnxPZYjjALCQ8ALaRHLP5bPp-0QaTqizol71uWvOEg" />
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: ANALYTICS_STATUS_SCRIPT }} />
       </head>
       <body className="min-h-full flex flex-col font-sans">{children}</body>
       {GOOGLE_ANALYTICS_ID ? <GoogleAnalytics gaId={GOOGLE_ANALYTICS_ID} /> : null}

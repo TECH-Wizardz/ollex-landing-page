@@ -18,6 +18,14 @@ export default function config(phase: string): NextConfig {
     if (missing.length > 0) {
       throw new Error(`ollex-landing-page: set ${missing.join(", ")} before building.`);
     }
+    // Optional, so it does not fail the build, but say so in the build log:
+    // on a CI host (Cloudflare Workers Builds) this is the place to check.
+    const gaId = process.env.GOOGLE_ANALYTICS_ID;
+    console.log(
+      gaId
+        ? `ollex-landing-page: Google Analytics is on (${gaId}).`
+        : "ollex-landing-page: GOOGLE_ANALYTICS_ID is not set, so this build has no Google Analytics.",
+    );
   }
   return nextConfig;
 }
