@@ -35,16 +35,18 @@ export const metadata: Metadata = {
   description: `Send clients one link. ${PRODUCT_NAME} collects files, forms and answers, and reminds them about what's missing. No passwords. Free 14-day trial.`,
 };
 
-// Read on the server at build time (this layout is static), so it needs no
-// NEXT_PUBLIC_ prefix. Unset means no analytics, which keeps local dev quiet.
-const GOOGLE_ANALYTICS_ID = process.env.GOOGLE_ANALYTICS_ID;
+// Google Analytics 4 measurement ID. It is public by design (it is in the page
+// source whenever analytics runs), so it lives here rather than in a build
+// variable the host has to remember. Only production builds load it, so
+// `pnpm dev` sends nothing to the real property.
+const GOOGLE_ANALYTICS_ID = "G-MEE8NZ3GF2";
+const ANALYTICS_ENABLED = process.env.NODE_ENV === "production";
 
 // Says in the browser console whether this build has Google Analytics, so a
 // deployed site can be checked from DevTools without reading the page source.
-// The id is public anyway: it is in the page whenever analytics is on.
-const ANALYTICS_STATUS_SCRIPT = GOOGLE_ANALYTICS_ID
+const ANALYTICS_STATUS_SCRIPT = ANALYTICS_ENABLED
   ? `console.info(${JSON.stringify(`[${PRODUCT_NAME}] Google Analytics is on: ${GOOGLE_ANALYTICS_ID}`)});`
-  : `console.warn(${JSON.stringify(`[${PRODUCT_NAME}] Google Analytics is off: GOOGLE_ANALYTICS_ID was not set when this site was built.`)});`;
+  : `console.info(${JSON.stringify(`[${PRODUCT_NAME}] Google Analytics is off in development.`)});`;
 
 // No auth provider here: sign-in and sign-up live entirely in the provider app.
 // suppressHydrationWarning: the theme script sets `data-theme` on <html>
@@ -65,7 +67,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script dangerouslySetInnerHTML={{ __html: ANALYTICS_STATUS_SCRIPT }} />
       </head>
       <body className="min-h-full flex flex-col font-sans">{children}</body>
-      {GOOGLE_ANALYTICS_ID ? <GoogleAnalytics gaId={GOOGLE_ANALYTICS_ID} /> : null}
+      {ANALYTICS_ENABLED ? <GoogleAnalytics gaId={GOOGLE_ANALYTICS_ID} /> : null}
     </html>
   );
 }
